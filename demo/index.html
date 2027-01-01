@@ -6,6 +6,7 @@
 <title>הדמיה: שעה אחת של אילוף | Firstbark</title>
 <meta name="description" content="החזיקו את הרצועה וראו איך העוזר של Firstbark עונה ללקוחות חדשים בוואטסאפ וקובע פגישות. הדמיה בלבד.">
 <link rel="canonical" href="https://firstbark.github.io/demo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15' fill='%2312302b'/%3E%3Cpath d='M5 4c6 6 6 16 0 22M25 4c-6 6-6 16 0 22' fill='none' stroke='%23dcf24a' stroke-width='2.4'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#dcf24a">
 <meta property="og:title" content="החזיקו את הרצועה. הוואטסאפ מטופל.">
 <meta property="og:description" content="הדמיה קצרה למאלפי כלבים: שלושה אנשים כותבים לכם באמצע אילוף.">
@@ -31,9 +32,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .coach{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px max(16px,2.5vw)}
 .coach p{font:700 20px/1.25 Rubik,Heebo,sans-serif;text-wrap:balance}
 .coach .go{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:6px 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
-/* Shown inside the main page (?embed) */
-.embed .logo{display:none}.embed .log{overscroll-behavior:auto}
-@media(max-width:640px){.embed .win .lead,.embed .win .got>div:nth-child(2) p{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -542,10 +540,7 @@ $('again').onclick=scene;$('sheetX').onclick=closeSheet;$('sheet').onclick=e=>{i
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 addEventListener('hashchange',()=>location.reload());
-if(new URLSearchParams(location.search).has('embed')){
-  document.body.classList.add('embed');
-  $('coachSite').onclick=e=>{const p=parent.document.getElementById('pilot');if(p){e.preventDefault();p.scrollIntoView()}};
-}
+$('coachSite').href='../'+location.search+'#pilot'; // keeps the lead source (?from=)
 scene();
 window.demo={toChat,scene,wa,calendar,say,tap,start,state:()=>S,settled:()=>chain};
 }
