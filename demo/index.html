@@ -25,7 +25,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 :focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
 [hidden]{display:none!important}
 .top{display:flex;align-items:center;gap:10px 16px;padding:10px max(16px,2.5vw) 0}
-.logo{display:flex;align-items:center;gap:8px;font:800 21px/1 Rubik,sans-serif;direction:ltr;flex:none}
+.logo a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}
+.logo{font:800 21px/1 Rubik,sans-serif;direction:ltr;flex:none}
 .sim{font-size:14px;line-height:1.3;color:var(--ink)}
 .lead{margin-top:6px}
 .again{flex:none;margin-inline-start:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:600;white-space:nowrap}
@@ -40,7 +41,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 <symbol id="ball" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#12302b"/><path d="M5 4c6 6 6 16 0 22M25 4c-6 6-6 16 0 22" fill="none" stroke="#dcf24a" stroke-width="2.4"/></symbol></svg>
 
 <header class="top">
-  <h1 class="logo"><svg width="26" height="26" aria-hidden="true"><use href="#ball"/></svg>Firstbark</h1>
+  <h1 class="logo"><a id="home" href="../" aria-label="Firstbark, לעמוד הראשי"><svg width="26" height="26" aria-hidden="true"><use href="#ball"/></svg>Firstbark</a></h1>
   <p class="sim">הדמיה. לא נשלחות הודעות ולא נקבעות פגישות.</p>
   <button class="again" id="again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>מחדש</button>
 </header>
@@ -540,7 +541,7 @@ $('again').onclick=scene;$('sheetX').onclick=closeSheet;$('sheet').onclick=e=>{i
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
 addEventListener('hashchange',()=>location.reload());
-$('coachSite').href='../'+location.search+'#pilot'; // keeps the lead source (?from=)
+$('home').href='../'+location.search;$('coachSite').href='../'+location.search+'#pilot'; // keeps the lead source (?from=)
 scene();
 window.demo={toChat,scene,wa,calendar,say,tap,start,state:()=>S,settled:()=>chain};
 }
