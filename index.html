@@ -142,7 +142,7 @@ nav a:not(.cta){display:none;padding:10px 0;text-decoration:none}
 .node .face{border-radius:50%;box-shadow:0 0 0 5px var(--orange)}
 .face{width:46px;height:46px;border-radius:50%;background:#b8692f;flex:none}
 
-/* Groups */
+/* Who answers what */
 .group>.wrap{display:grid;gap:28px}
 .card{background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--ball-shade)}
 .card .chatbar{padding-block:14px}
@@ -381,15 +381,15 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <div class="wrap">
 <div class="stack">
 <h2>העוזר יודע על מה לא לענות</h2>
-<p class="lead">לכל לקוח יש קבוצה. שאלות על שעות ותנאים נענות מיד. שאלות על הכלב מגיעות אליכם.</p>
+<p class="lead">שאלות על שעות ותנאים נענות מיד. שאלות על הכלב מגיעות אליכם.</p>
 </div>
 <div class="card">
-<div class="chatbar"><svg class="face" aria-hidden="true"><use href="#rocky"/></svg><span><b>קבוצת האילוף של רוקי</b><small>מאיה, תום, דנה והעוזר</small></span></div>
+<div class="chatbar"><svg class="face" aria-hidden="true"><use href="#rocky"/></svg><span><b>מאיה ורוקי</b><small>שיחה עם העוזר של דנה</small></span></div>
 <div class="panel" id="panel">
 <div class="msg"><b>מאיה</b><span>רוקי קפא היום כשראה כלב גדול, ואז סירב ללכת. להמשיך לתרגל?</span></div>
 <div class="msg"><b>העוזר של דנה</b><span>תודה שסיפרת. זאת שאלה לדנה, ועדכנתי אותה. היא תענה לך כאן.</span></div>
 <div class="verdict trainer"><b>הועבר לדנה</b><span>זה קשור להתנהגות של רוקי, אז המאלפת מחליטה.</span></div>
-<div class="sample">קבוצה לדוגמה</div>
+<div class="sample">שיחה לדוגמה</div>
 </div>
 </div>
 <div class="asks">
@@ -440,7 +440,7 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <details><summary>העוזר נותן עצות אילוף?</summary><p>לא על דעת עצמו. שאלות על התנהגות הכלב עוברות אליכם, ואתם מחליטים מה לענות. על שאלות של שעות ותנאים הוא עונה לבד, לפי היומן והתנאים שלכם.</p></details>
 <details><summary>כמה עולה הפיילוט?</summary><p>350&nbsp;₪ ל־30 יום, כולל הקמה. אם לא נקבעה אף פגישה דרך העוזר, נחזיר לכם את כל הסכום. בסוף החודש אתם מחליטים אם להמשיך.</p></details>
 <details><summary>אפשר להיכנס לשיחה באמצע?</summary><p>כן, מתי שתרצו. ברגע שאתם מתחילים לכתוב, העוזר זז הצידה.</p></details>
-<details><summary>זה עובד בכל קבוצת וואטסאפ?</summary><p>העוזר עובד בקבוצות שהוא פותח: קבוצה חדשה לכל לקוח, עד 8 משתתפים כולל העוזר. לפני כן וואטסאפ צריכה לאשר את החשבון העסקי. עד לאישור, הלקוחות מקבלים את אותה עזרה בצ׳אט פרטי.</p></details>
+<details><summary>זה עובד בקבוצות וואטסאפ?</summary><p>לא כרגע. העוזר עובד בשיחות פרטיות עם הלקוחות. וואטסאפ לא מאפשרת אותו בקבוצות במספר של אפליקציית WhatsApp Business.</p></details>
 <details><summary>ומה אם אני כבר עונה מהר?</summary><p>אז אולי זה לא בשבילכם, ונגיד לכם את זה ביושר.</p></details>
 </div>
 </div>
@@ -488,7 +488,7 @@ const play=()=>{stop();if(still.matches)return show(7);show(1);
 $('replay').addEventListener('click',play);
 still.addEventListener('change',()=>{if(still.matches){stop();show(7)}});
 
-// Group demo
+// Who answers what
 const asks=[
 {ask:'רוקי קפא היום כשראה כלב גדול, ואז סירב ללכת. להמשיך לתרגל?',reply:'תודה שסיפרת. זאת שאלה לדנה, ועדכנתי אותה. היא תענה לך כאן.',who:'הועבר לדנה',why:'זה קשור להתנהגות של רוקי, אז המאלפת מחליטה.',trainer:true},
 {ask:'היי! מתי המפגש הבא שלנו?',reply:'ביום שלישי ב־18:00, בכניסה לפארק. כדאי להביא רצועה ארוכה וחטיפים.',who:'העוזר ענה',why:'זה מופיע ביומן, אז לא היה צריך להפריע לדנה.'},
