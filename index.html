@@ -106,6 +106,12 @@ nav a:not(.cta){display:none;padding:10px 0;text-decoration:none}
 .booked svg{flex:none}
 .sample{margin-top:auto;padding-top:6px;text-align:center;font-size:13.5px;color:var(--ink-soft)}
 
+/* Interactive demo */
+.try{background:#fff}
+.try .wrap{display:grid;gap:20px}
+.try iframe{display:block;width:100%;height:clamp(540px,86svh,680px);border:5px solid var(--ink);border-radius:26px;background:var(--ball)}
+.try .textlink{justify-self:start}
+
 /* New clients */
 .clients{background:var(--ink);color:#fff}
 .clients>.wrap{display:grid;gap:52px}
@@ -136,7 +142,7 @@ nav a:not(.cta){display:none;padding:10px 0;text-decoration:none}
 .node .face{border-radius:50%;box-shadow:0 0 0 5px var(--orange)}
 .face{width:46px;height:46px;border-radius:50%;background:#b8692f;flex:none}
 
-/* Groups */
+/* Who answers what */
 .group>.wrap{display:grid;gap:28px}
 .card{background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:8px 10px 0 var(--ball-shade)}
 .card .chatbar{padding-block:14px}
@@ -209,6 +215,7 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
   .hero .wrap{grid-template-columns:minmax(0,1fr) clamp(320px,34vw,380px);align-items:center;gap:clamp(36px,5vw,56px)}
   .hero-copy{gap:24px;padding-bottom:48px}
   .phone{box-shadow:18px 18px 0 var(--ball-shade)}
+  .try .wrap{gap:28px}.try iframe{height:clamp(600px,84vh,760px)}
   .clients>.wrap{gap:80px}
   .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:64px}
   .summary{padding:28px}
@@ -279,8 +286,9 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <div class="wrap">
 <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#12302b"/><path d="M5 4c6 6 6 16 0 22M25 4c-6 6-6 16 0 22" fill="none" stroke="#dcf24a" stroke-width="2.4"/></svg>Firstbark</a>
 <nav aria-label="ראשי">
+<a href="#try">הדמיה</a>
 <a href="#clients">לקוחות חדשים</a>
-<a href="#group">קבוצות לקוחות</a>
+<a href="#group">מי עונה על מה</a>
 <a class="cta small" href="#pilot">נסו 30 יום</a>
 </nav>
 </div>
@@ -294,7 +302,7 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <p class="lead">עוזר וואטסאפ למאלפי כלבים. עונה ללקוחות חדשים תוך שניות, קובע פגישות, וקורא לכם כשצריך מאלף.</p>
 <div class="actions">
 <a class="cta orange" id="heroCta" href="https://wa.me/972509947479?text=%D7%94%D7%99%D7%99!%20%D7%90%D7%A0%D7%99%20%D7%91%D7%AA%D7%97%D7%95%D7%9D%20%D7%90%D7%99%D7%9C%D7%95%D7%A3%20%D7%94%D7%9B%D7%9C%D7%91%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20Firstbark." target="_blank" rel="noopener">נסו 30 יום בוואטסאפ</a>
-<a class="textlink" href="#clients">איך זה עובד</a>
+<a class="textlink" href="#try">נסו את ההדמיה</a>
 </div>
 </div>
 
@@ -332,6 +340,17 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 </div>
 </section>
 
+<section id="try" class="try">
+<div class="wrap">
+<div class="stack">
+<h2><span>החזיקו את הרצועה.</span> <span>העוזר יענה בינתיים.</span></h2>
+<p class="lead">הדמיה קצרה: שלושה אנשים כותבים לכם באמצע אילוף. אחר כך תוכלו לכתוב לעוזר בעצמכם.</p>
+</div>
+<iframe src="demo/?embed" title="הדמיה של העוזר באמצע אילוף" loading="lazy"></iframe>
+<a class="textlink" href="demo/">פתיחת ההדמיה במסך מלא</a>
+</div>
+</section>
+
 <section id="clients" class="clients">
 <div class="wrap">
 <div class="split">
@@ -362,15 +381,15 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <div class="wrap">
 <div class="stack">
 <h2>העוזר יודע על מה לא לענות</h2>
-<p class="lead">לכל לקוח יש קבוצה. שאלות על שעות ותנאים נענות מיד. שאלות על הכלב מגיעות אליכם.</p>
+<p class="lead">שאלות על שעות ותנאים נענות מיד. שאלות על הכלב מגיעות אליכם.</p>
 </div>
 <div class="card">
-<div class="chatbar"><svg class="face" aria-hidden="true"><use href="#rocky"/></svg><span><b>קבוצת האילוף של רוקי</b><small>מאיה, תום, דנה והעוזר</small></span></div>
+<div class="chatbar"><svg class="face" aria-hidden="true"><use href="#rocky"/></svg><span><b>מאיה ורוקי</b><small>שיחה עם העוזר של דנה</small></span></div>
 <div class="panel" id="panel">
 <div class="msg"><b>מאיה</b><span>רוקי קפא היום כשראה כלב גדול, ואז סירב ללכת. להמשיך לתרגל?</span></div>
 <div class="msg"><b>העוזר של דנה</b><span>תודה שסיפרת. זאת שאלה לדנה, ועדכנתי אותה. היא תענה לך כאן.</span></div>
 <div class="verdict trainer"><b>הועבר לדנה</b><span>זה קשור להתנהגות של רוקי, אז המאלפת מחליטה.</span></div>
-<div class="sample">קבוצה לדוגמה</div>
+<div class="sample">שיחה לדוגמה</div>
 </div>
 </div>
 <div class="asks">
@@ -421,7 +440,7 @@ footer{background:var(--ink);color:#fff;padding-bottom:calc(28px + env(safe-area
 <details><summary>העוזר נותן עצות אילוף?</summary><p>לא על דעת עצמו. שאלות על התנהגות הכלב עוברות אליכם, ואתם מחליטים מה לענות. על שאלות של שעות ותנאים הוא עונה לבד, לפי היומן והתנאים שלכם.</p></details>
 <details><summary>כמה עולה הפיילוט?</summary><p>350&nbsp;₪ ל־30 יום, כולל הקמה. אם לא נקבעה אף פגישה דרך העוזר, נחזיר לכם את כל הסכום. בסוף החודש אתם מחליטים אם להמשיך.</p></details>
 <details><summary>אפשר להיכנס לשיחה באמצע?</summary><p>כן, מתי שתרצו. ברגע שאתם מתחילים לכתוב, העוזר זז הצידה.</p></details>
-<details><summary>זה עובד בכל קבוצת וואטסאפ?</summary><p>העוזר עובד בקבוצות שהוא פותח: קבוצה חדשה לכל לקוח, עד 8 משתתפים כולל העוזר. לפני כן וואטסאפ צריכה לאשר את החשבון העסקי. עד לאישור, הלקוחות מקבלים את אותה עזרה בצ׳אט פרטי.</p></details>
+<details><summary>זה עובד בקבוצות וואטסאפ?</summary><p>לא כרגע. העוזר עובד בשיחות פרטיות עם הלקוחות. וואטסאפ לא מאפשרת אותו בקבוצות במספר של אפליקציית WhatsApp Business.</p></details>
 <details><summary>ומה אם אני כבר עונה מהר?</summary><p>אז אולי זה לא בשבילכם, ונגיד לכם את זה ביושר.</p></details>
 </div>
 </div>
@@ -469,7 +488,7 @@ const play=()=>{stop();if(still.matches)return show(7);show(1);
 $('replay').addEventListener('click',play);
 still.addEventListener('change',()=>{if(still.matches){stop();show(7)}});
 
-// Group demo
+// Who answers what
 const asks=[
 {ask:'רוקי קפא היום כשראה כלב גדול, ואז סירב ללכת. להמשיך לתרגל?',reply:'תודה שסיפרת. זאת שאלה לדנה, ועדכנתי אותה. היא תענה לך כאן.',who:'הועבר לדנה',why:'זה קשור להתנהגות של רוקי, אז המאלפת מחליטה.',trainer:true},
 {ask:'היי! מתי המפגש הבא שלנו?',reply:'ביום שלישי ב־18:00, בכניסה לפארק. כדאי להביא רצועה ארוכה וחטיפים.',who:'העוזר ענה',why:'זה מופיע ביומן, אז לא היה צריך להפריע לדנה.'},
@@ -495,9 +514,9 @@ const once=(el,fn,t)=>{const io=new IntersectionObserver(es=>{if(es.some(e=>e.is
 once(chat,()=>{if(!timers.length)play()},.15);
 once($('tennis'),()=>$('tennis').classList.add('bounce'),.6);
 
-// Phone action bar: after the hero button leaves, until the pilot section arrives
+// Phone action bar: after the hero button leaves, until the pilot section arrives. Hidden over the demo, so it never covers the leash.
 const dock=$('dock');let queued=false;
-const place=()=>{queued=false;dock.classList.toggle('on',$('heroCta').getBoundingClientRect().bottom<0&&$('pilot').getBoundingClientRect().top>innerHeight*.8)};
+const place=()=>{queued=false;const t=$('try').getBoundingClientRect(),overTry=t.top<innerHeight&&t.bottom>innerHeight*.3;dock.classList.toggle('on',!overTry&&$('heroCta').getBoundingClientRect().bottom<0&&$('pilot').getBoundingClientRect().top>innerHeight*.8)};
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(place)}},{passive:true});
 place();
 }

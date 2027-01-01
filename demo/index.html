@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדמיה: שעה אחת של אילוף | Firstbark</title>
+<meta name="description" content="החזיקו את הרצועה וראו איך העוזר של Firstbark עונה ללקוחות חדשים בוואטסאפ וקובע פגישות. הדמיה בלבד.">
+<link rel="canonical" href="https://firstbark.github.io/demo/">
+<meta name="theme-color" content="#dcf24a">
+<meta property="og:title" content="החזיקו את הרצועה. הוואטסאפ מטופל.">
+<meta property="og:description" content="הדמיה קצרה למאלפי כלבים: שלושה אנשים כותבים לכם באמצע אילוף.">
+<meta property="og:url" content="https://firstbark.github.io/demo/">
+<meta property="og:image" content="https://firstbark.github.io/og.png">
+<style>
+@font-face{font-family:Rubik;src:url(../fonts/rubik.woff) format("woff");font-weight:700 800}
+@font-face{font-family:Heebo;src:url(../fonts/heebo.woff) format("woff");font-weight:400 700}
+/* Firstbark brand palette, one theme. Orange always means "this belongs to the trainer". */
+:root{--ink:#12302b;--soft:#48625c;--ball:#dcf24a;--shade:#bcd420;--pale:#f1f6d3;--orange:#ff5a36;--paper:#f3efe6;--sent:#cdeebb}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;color-scheme:light;background:var(--ball);color:var(--ink);font:400 16px/1.45 Heebo,system-ui,sans-serif;overflow:hidden}
+h1,h2,p{margin:0}svg{display:block;flex:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:10px 16px;padding:10px max(16px,2.5vw) 0}
+.logo{display:flex;align-items:center;gap:8px;font:800 21px/1 Rubik,sans-serif;direction:ltr;flex:none}
+.sim{font-size:14px;line-height:1.3;color:var(--ink)}
+.lead{margin-top:6px}
+.again{flex:none;margin-inline-start:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:600;white-space:nowrap}
+.coach{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px max(16px,2.5vw)}
+.coach p{font:700 20px/1.25 Rubik,Heebo,sans-serif;text-wrap:balance}
+.coach .go{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:6px 18px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+/* Shown inside the main page (?embed) */
+.embed .logo{display:none}.embed .log{overscroll-behavior:auto}
+@media(max-width:640px){.embed .win .lead,.embed .win .got>div:nth-child(2) p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rocky" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#b8692f"/><path d="M12 46c-4-20 2-34 11-34s15 14 11 34z" fill="#fff4e3"/><path d="M12 14C4 13 2 26 6 33c5 1 6-10 8-18zM34 14c8-1 10 12 6 19-5 1-6-10-8-18z" fill="#5c2c10"/><circle cx="18" cy="25" r="2.4" fill="#1d1410"/><circle cx="28" cy="25" r="2.4" fill="#1d1410"/><ellipse cx="23" cy="32" rx="4" ry="3" fill="#1d1410"/></symbol>
+<symbol id="ball" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#12302b"/><path d="M5 4c6 6 6 16 0 22M25 4c-6 6-6 16 0 22" fill="none" stroke="#dcf24a" stroke-width="2.4"/></symbol></svg>
+
+<header class="top">
+  <h1 class="logo"><svg width="26" height="26" aria-hidden="true"><use href="#ball"/></svg>Firstbark</h1>
+  <p class="sim">הדמיה. לא נשלחות הודעות ולא נקבעות פגישות.</p>
+  <button class="again" id="again"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg>מחדש</button>
+</header>
+<style>
+body.intro .coach,body.intro .tabs,body.intro main{display:none}body:not(.intro) #scene{display:none}
+#scene{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px max(16px,2.5vw) 0;position:relative;overflow:hidden}
+.say{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-height:clamp(76px,13vh,118px)}
+.say h2,.win h2{font:800 clamp(27px,4.3vw,50px)/1.08 Rubik,Heebo,sans-serif;text-wrap:balance}
+.say p{font-size:clamp(16px,1.6vw,19px);margin-top:4px}
+.clock{flex:none;font:800 clamp(27px,4.3vw,50px)/1.08 Rubik,sans-serif;direction:ltr;font-variant-numeric:tabular-nums}
+.trio{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,22px);max-height:470px;width:100%;max-width:1240px;margin:6px auto 0}
+.chatc{display:flex;flex-direction:column;min-height:0;background:var(--paper);border:5px solid var(--ink);border-radius:22px;overflow:hidden;position:relative}
+.chatc header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;background:#fff;padding:7px 11px;font-weight:700;font-size:15px}
+.chatc header span{font-weight:600;font-size:13px;border-radius:99px;padding:2px 10px;background:var(--ink);color:#fff}
+.chatc header .ok{background:var(--ball);color:var(--ink)}.chatc header .you{background:var(--orange);color:var(--ink)}
+.chatc .log{overflow:hidden;font-size:14.5px;gap:5px;padding:8px}
+.chatc .opts button{min-height:32px;font-size:14px;pointer-events:none}
+.buzz{animation:buzz .9s infinite}.buzz:nth-child(2){animation-delay:.3s}.buzz:nth-child(3){animation-delay:.55s}
+@keyframes buzz{0%,45%,100%{transform:none}8%,24%{transform:translateX(-4px) rotate(-.5deg)}16%,32%{transform:translateX(4px) rotate(.5deg)}}
+.yard{flex:none;margin-top:auto;height:clamp(150px,27vh,230px);position:relative;touch-action:none}
+.yard svg.rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.luna{position:absolute;left:0;bottom:-14px;height:100%;aspect-ratio:300/250;will-change:transform}
+.luna svg{height:100%;width:100%}
+#hold{position:absolute;right:clamp(4px,4vw,70px);top:50%;width:124px;height:124px;margin-top:-62px;border:0;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--p,0)*1%),#fff 0);display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+#hold span{width:100px;height:100px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 18px/1.15 Rubik,Heebo,sans-serif;pointer-events:none}
+#hold.on span{transform:scale(.94)}
+#hold:not(.on):not(.end){animation:call 1.5s infinite}@keyframes call{50%{transform:scale(1.07)}}
+.side{flex:none;text-align:end}
+#skip{min-height:44px;padding:0 2px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;z-index:2}
+.win{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,28px);padding:6px 6px 16px}
+.win>:first-child{margin-top:auto}.win>:last-child{margin-bottom:auto}
+.win h2{font-size:clamp(36px,7vw,82px)}
+.win .got{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:clamp(8px,1.4vw,18px)}
+.win .got>div{border-radius:24px;padding:clamp(12px,1.8vw,24px);background:var(--ink);color:#fff;animation:pop .45s both}
+.win .got>div:nth-child(2){background:#fff;color:var(--ink);animation-delay:.25s}.win .got>div:nth-child(3){background:var(--orange);color:var(--ink);animation-delay:.5s}
+.win b{display:block;font:800 clamp(30px,4.4vw,54px)/1.05 Rubik,sans-serif}.win .got p{font-size:clamp(15px,1.4vw,18px)}.win .got strong{display:block;font-size:clamp(17px,1.6vw,20px);margin-bottom:6px}
+.win .do{display:flex;flex-wrap:wrap;gap:12px}.win .do button{min-height:54px;padding:8px 26px;border-radius:99px;border:2px solid var(--ink);background:none;font-weight:700;font-size:18px}.win .do #toChat{background:var(--ink);color:#fff}
+@media(max-width:640px){.trio{grid-template-columns:none;grid-template-rows:repeat(3,minmax(0,1fr));max-height:none;gap:6px}.chatc{border-width:4px;border-radius:17px}.chatc header{padding:3px 10px;font-size:14px}.chatc .log{padding:5px 7px;font-size:14px}.chatc .m{padding:4px 9px}.chatc .meta{display:none}.chatc .opts{display:flex}.chatc .opts button{flex:1;padding:2px;font-size:13px}
+.say{min-height:70px}.yard{height:138px}#hold{width:106px;height:106px;margin-top:-58px}#hold span{width:84px;height:84px;font-size:16px}.win .got{grid-template-columns:1fr}.win .got>div{border-radius:18px;padding:12px 16px}.win .got strong{margin-bottom:0}.win b{font-size:27px}.win .do button{flex:1;padding:6px 12px;font-size:16px;min-height:50px}#skip{font-size:15px}}
+</style>
+<section id="scene" aria-label="שעה אחת של אילוף">
+  <div id="play" style="display:contents">
+  <div class="say"><div aria-live="polite"><h2 id="sayH"></h2><p id="sayP"></p></div><div class="side"><div class="clock" id="clock">17:00</div><button id="skip">דלגו</button></div></div>
+  <div class="trio" id="trio"></div>
+  <div class="yard" id="yard">
+    <div class="luna" id="luna"><svg viewBox="0 0 300 250" aria-hidden="true"><path d="M58 250c0-60 30-96 92-96s92 36 92 96z" fill="#2f3f45"/><path d="M112 250c0-44 12-70 38-70s38 26 38 70z" fill="#fff4e3"/><path d="M80 168c22 22 118 22 140 0l6 20c-30 26-122 26-152 0z" fill="#ff5a36"/><circle cx="150" cy="204" r="10" fill="#dcf24a" stroke="#12302b" stroke-width="3"/>
+    <path d="M66 176C52 92 84 26 150 26s98 66 84 150z" fill="#4b5d64"/><path d="M150 26c66 0 98 66 84 150h-38c20-60 4-128-46-150z" fill="#3c4d54"/><path d="M150 30c-15 18-17 48-15 76-22 10-35 34-33 70h96c2-36-11-60-33-70 2-28 0-58-15-76z" fill="#fff4e3"/><path d="M92 44C58 30 28 56 24 98c-3 30 10 50 25 48 22-3 23-54 43-102z" fill="#26343a"/><path d="M208 44c34-14 64 12 68 54 3 30-10 50-25 48-22-3-23-54-43-102z" fill="#1d292e"/><ellipse cx="112" cy="104" rx="11" ry="13" fill="#1d1410"/><ellipse cx="188" cy="104" rx="11" ry="13" fill="#1d1410"/><circle cx="115" cy="99" r="4" fill="#fff"/><circle cx="191" cy="99" r="4" fill="#fff"/><path d="M134 150q16 14 32 0v16q-16 16-32 0z" fill="#ef8f86"/><path d="M130 126c0-10 40-10 40 0 0 11-12 20-20 20s-20-9-20-20z" fill="#1d1410"/></svg></div>
+    <svg class="rope" aria-hidden="true"><path id="rope" fill="none" stroke="#ff5a36" stroke-width="9" stroke-linecap="round"/></svg>
+    <button id="hold" aria-describedby="sayP"><span id="holdT"></span></button>
+  </div></div>
+  <div class="win" id="win" hidden><div><h2>לא נגעתם בטלפון.</h2><p class="lead" style="font-size:clamp(17px,2vw,22px)">שעה אחת עם לונה. שלושה אנשים כתבו. זה מה שמחכה לכם:</p></div>
+    <div class="got"><div><b>2 פגישות</b><strong>נקבעו ביומן</strong><p id="winA"></p><p id="winB"></p></div><div><b id="winM"></b><strong>בפגישות ייעוץ ראשונות</strong><p>לפי המחיר שלכם לפגישה.</p></div><div><b>שאלה אחת</b><strong>מחכה לכם</strong><p>שירה שאלה מה לעשות עם טופי. העוזר לא נתן עצה, כי זה המקצוע שלכם.</p></div></div>
+    <div class="do"><button id="toChat">עכשיו כתבו לו בעצמכם</button><button id="replay">עוד פעם</button></div></div>
+</section>
+<div class="coach" aria-live="polite"><p id="coach"></p><button class="go" id="coachGo" hidden></button><a class="go" id="coachSite" href="../#pilot" hidden>על הפיילוט</a></div>
+
+<style>
+.tabs{display:none;gap:6px;padding:0 12px 8px}
+.tabs button{flex:1;min-height:44px;padding:4px 6px;border:0;border-radius:14px;background:#c9df3c;font-weight:600;font-size:15px;position:relative}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs .new::after{content:"";position:absolute;top:6px;inset-inline-end:8px;width:11px;height:11px;border-radius:50%;background:var(--orange);border:2px solid #fff}
+main{flex:1;min-height:0;display:grid;gap:clamp(16px,2vw,32px);width:100%;max-width:1320px;margin:0 auto;padding:4px max(16px,2.5vw) 22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}
+.col{display:flex;flex-direction:column;min-height:0;gap:6px}
+.col>h2{font:600 16px/1.3 Heebo,sans-serif}
+.phone{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--ink);border-radius:30px;padding:8px;box-shadow:8px 9px 0 var(--shade)}
+.screen{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper);border-radius:23px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;padding:10px 14px;line-height:1.25}
+.bar b{display:block;overflow-wrap:anywhere}.bar small{font-size:14px;color:var(--soft)}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:700}
+.log{flex:1;min-height:0;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;font-size:15.5px;line-height:1.4;overscroll-behavior:contain}
+.log>:first-child{margin-top:auto}
+.m{max-width:88%;padding:7px 11px 5px;background:#fff;border-radius:15px 15px 15px 4px;border-start-start-radius:4px;border-end-start-radius:15px;align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere}
+.m.out{background:var(--sent);align-self:flex-end;border-radius:15px;border-start-end-radius:4px}
+.m.pop,.note.pop{animation:pop .22s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.meta{display:flex;justify-content:flex-end;gap:4px;font-size:13px;line-height:1.2;color:var(--soft);direction:ltr}
+.meta i{font-style:normal;letter-spacing:-4px;padding-inline-end:4px}.meta i.read{color:#0b6fb8}
+.m strong{font-weight:700}.m .alert{display:inline-block;background:var(--orange);border-radius:8px;padding:1px 8px;font-weight:700}
+.opts{align-self:flex-start;width:88%;display:grid;gap:4px;margin-top:-3px}
+.opts button{min-height:44px;border:0;border-radius:12px;background:#fff;font-weight:600;color:#0a5c4c}
+.opts button:disabled{color:#7b8b86;cursor:default}
+.note{align-self:center;max-width:92%;text-align:center;font-size:14px;background:var(--pale);border:1px dashed var(--soft);border-radius:12px;padding:6px 12px}
+.typing{display:flex;gap:5px;padding:13px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:bob 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes bob{40%{transform:translateY(-4px)}}
+.sugs{display:flex;flex-direction:column;gap:6px;padding:8px 10px 0}
+.sugs button{min-height:44px;text-align:start;padding:7px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--ball);font-weight:600;font-size:15px;line-height:1.3}
+form{display:flex;gap:8px;padding:8px 10px 10px}
+form input{flex:1;min-height:44px;border:1px solid #b9c4bd;border-radius:22px;background:#fff;padding:6px 16px;font-size:16px}
+form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.sheet{position:absolute;inset:0;background:#12302b99;display:flex;align-items:flex-end;z-index:3}
+.sheet>div{width:100%;max-height:88%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:14px}
+.sheet header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.sheet header button{min-width:44px;min-height:44px;border:0;background:none;font-weight:600}
+.sheet .row{display:block;width:100%;min-height:46px;text-align:start;border:0;border-top:1px solid #dbe3d9;background:none;padding:8px 4px}
+.sheet .row:hover{background:var(--pale)}
+.empty{margin:auto;text-align:center;color:var(--soft);max-width:22em}
+</style>
+<nav class="tabs" id="tabs" aria-label="תצוגה"><button data-v="owner">בעלי הכלב</button><button data-v="trainer"></button><button data-v="cal">היומן</button></nav>
+<main id="main" data-v="owner">
+<section class="col" id="owner"><h2>הטלפון של בעלי הכלב</h2>
+  <div class="phone"><div class="screen">
+    <div class="bar"><span class="av" id="ini" aria-hidden="true"></span><span><b id="biz"></b><small>חשבון עסקי</small></span></div>
+    <div class="log" id="ownerLog" role="log" aria-label="השיחה עם העוזר" tabindex="0"></div>
+    <div class="sugs" id="sugs" aria-label="הודעות מוכנות"></div>
+    <form id="form" autocomplete="off"><input id="text" maxlength="300" aria-label="הודעה" placeholder="או כתבו הודעה משלכם"><button aria-label="שליחה"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 11l7 3 3 7z" fill="#dcf24a"/></svg></button></form>
+    <div class="sheet" id="sheet" role="dialog" aria-label="מועדים נוספים" hidden><div><header><span id="sheetT"></span><button id="sheetX">סגירה</button></header><div id="sheetR"></div></div></div>
+  </div></div>
+</section>
+<section class="col" id="trainer"><h2 id="trT"></h2>
+  <div class="phone"><div class="screen">
+    <div class="bar"><svg width="38" height="38" aria-hidden="true"><use href="#ball"/></svg><span><b>Firstbark</b><small>עדכונים מהעוזר שלכם</small></span></div>
+    <div class="log" id="trainerLog" role="log" aria-label="ההודעות למאלף" tabindex="0"></div>
+  </div></div>
+</section>
+
+<style>
+.cal{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:8px 9px 0 var(--shade)}
+.cal .bar{border-bottom:1px solid #dbe3d9;justify-content:space-between}
+.chip{flex:none;font-size:14px;font-weight:600;background:var(--pale);border-radius:99px;padding:4px 12px}
+.grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:46px repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(44px,1fr));gap:3px;padding:8px}
+.grid>*{display:grid;place-items:center;text-align:center;font-size:13.5px;line-height:1.2}
+.grid .d{padding-bottom:4px;font-weight:600}.grid .d small{font-size:13px;font-weight:400;color:var(--soft)}
+.grid .h{color:var(--soft);direction:ltr}
+.c{border:0;border-radius:9px;padding:2px;overflow-wrap:anywhere}
+.c.free{background:var(--pale);color:transparent}.c.free:hover,.c.free:focus-visible{color:var(--soft)}
+.c.offer{box-shadow:inset 0 0 0 2.5px var(--shade);color:var(--ink);font-weight:600}
+.c.busy{background:#d5ddd6}.c.mine{background:var(--ink);color:#fff}
+.c.off{background:repeating-linear-gradient(135deg,#f3efe6 0 5px,#fff 5px 10px)}
+.c.book{background:var(--orange);font-weight:700}
+.cal>p{padding:6px 14px 11px;font-size:14px;color:var(--soft)}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.15fr)}#owner{grid-row:1/3}.grid{grid-template-columns:42px repeat(5,minmax(0,1fr))}}
+@media(max-width:640px){
+ .tabs{display:flex}.col>h2{display:none}main{display:block;padding:0 12px 14px}
+ main>.col{height:100%;display:none}main[data-v=owner]>#owner,main[data-v=trainer]>#trainer,main[data-v=cal]>#cal{display:flex}
+ .top{padding-top:8px;gap:10px}.logo{font-size:18px}.sim{font-size:13px}.again{padding:4px 12px}.coach p{font-size:17px}.coach{min-height:48px}.phone{padding:6px;border-radius:26px;box-shadow:none}.screen{border-radius:20px}.cal{box-shadow:none}}
+@media(max-width:1000px) and (max-height:620px) and (min-width:641px){body{overflow:auto}main{flex:none;height:680px}}
+</style>
+<section class="col" id="cal"><h2 id="calT"></h2>
+  <div class="cal"><div class="bar"><b>Google Calendar</b><span class="chip">חיבור לדוגמה</span></div>
+  <div class="grid" id="grid"></div>
+  <p>לחצו על שעה פנויה כדי לחסום אותה. העוזר מציע פגישות רק בין 16:00 ל־21:00.</p></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+/* ---------- Trainer settings: read from the part after # (never sent to a server) ---------- */
+const readSettings=()=>{
+  const q=new URLSearchParams(location.hash.slice(1)),p=parseInt(q.get('p'),10);
+  return {name:(q.get('n')||'דנה').trim().slice(0,30)||'דנה',price:p>0&&p<10000?p:400,area:(q.get('a')||'השרון').trim().slice(0,30)||'השרון',
+    policy:'אפשר לשנות מועד עד 24 שעות מראש, ללא עלות.'};
+};
+const cfg=readSettings();
+
+/* ---------- Simulated WhatsApp: accepts only what the real Cloud API accepts ---------- */
+const templates={ // fixed wording, would need Meta's approval in advance
+  new_lead:'פנייה חדשה: {{1}}\nהכלב: {{2}}\nמה קורה: {{3}}\nנשיכות: {{4}}\nהמטרה: {{5}}',
+  meeting_booked:'נקבעה פגישת ייעוץ עם {{1}}.\n{{2}}\nהפגישה כבר ביומן שלכם.',
+  question_for_trainer:'שאלה מ{{1}} שמחכה לתשובה שלכם:\n{{2}}'
+};
+const wa={
+  log:[],
+  check(p){
+    const need=(ok,why)=>{if(!ok)throw new Error('WhatsApp would reject this: '+why)};
+    const str=(s,max,what)=>need(typeof s==='string'&&s.trim().length>0&&s.length<=max,what+' must be 1-'+max+' characters');
+    if(p.type==='text')str(p.text.body,4096,'text');
+    else if(p.type==='interactive'){
+      const i=p.interactive;str(i.body.text,i.type==='list'?4096:1024,'body');
+      if(i.type==='button'){const b=i.action.buttons;need(b.length>=1&&b.length<=3,'1-3 reply buttons');b.forEach(x=>{str(x.reply.title,20,'button');str(x.reply.id,256,'button id')});need(new Set(b.map(x=>x.reply.title)).size===b.length,'button titles must differ')}
+      else if(i.type==='list'){str(i.action.button,20,'list button');const s=i.action.sections,rows=s.flatMap(x=>x.rows);need(s.length<=10&&rows.length>=1&&rows.length<=10,'1-10 rows in total');rows.forEach(r=>str(r.title,24,'row title'))}
+      else need(false,'unknown interactive type')}
+    else if(p.type==='template'){const t=templates[p.template.name];need(t,'unknown template');const v=p.template.components[0].parameters.map(x=>x.text);need(v.length===new Set(t.match(/{{\d}}/g)).size,'parameter count');v.forEach(x=>need(x&&!/[\n\t]| {5}/.test(x),'template values cannot be empty or contain line breaks'));need(t.replace(/{{(\d)}}/g,(_,n)=>v[n-1]).length<=1024,'template body')}
+    else need(false,'unknown type');
+  },
+  send(to,p){this.check(p);this.log.push({to,...p});(to==='owner'?drawOwner:drawTrainer)(p)}
+};
+const text=b=>({type:'text',text:{body:b}});
+const template=(name,...v)=>({type:'template',template:{name,language:{code:'he'},components:[{type:'body',parameters:v.map(t=>({type:'text',text:t.replace(/\s+/g,' ').slice(0,180)}))}]}});
+const buttons=(body,list)=>({type:'interactive',interactive:{type:'button',body:{text:body},action:{buttons:list.map(([id,title])=>({type:'reply',reply:{id,title}}))}}});
+const listMsg=(body,button,rows)=>({type:'interactive',interactive:{type:'list',body:{text:body},action:{button,sections:[{title:'מועדים פנויים',rows}]}}});
+
+/* ---------- Simulated calendar: list busy times, create an event ---------- */
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי'],HOURS=[15,16,17,18,19,20],OPEN=16;
+const nextDays=()=>{ // next five Sunday-Thursday dates, in Israel time
+  const [y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()).split('-').map(Number),out=[];
+  for(let i=1;out.length<5;i++){const t=new Date(Date.UTC(y,m-1,d+i));if(t.getUTCDay()<5)out.push({name:DAYS[t.getUTCDay()],date:t.getUTCDate()+'.'+(t.getUTCMonth()+1)})}
+  return out;
+};
+const calendar={
+  days:nextDays(),events:{},made:[],
+  reset(){this.days=nextDays();this.made=[];this.events={'0-16':'אילוף: לונה','0-17':'אילוף: לונה','0-19':'אילוף: צ׳רלי','1-16':'אילוף: באדי','1-17':'אילוף: באדי','1-18':'פרטי','2-16':'אילוף: לונה','2-19':'פרטי','3-16':'אילוף: צ׳רלי','3-17':'אילוף: צ׳רלי','3-18':'אילוף: מקס','4-17':'אילוף: באדי','4-20':'פרטי','0-15':'אילוף: מקס','2-15':'אילוף: באדי'}},
+  isFree(s){const [d,h]=s.split('-').map(Number);return d in this.days&&h>=OPEN&&!(s in this.events)},
+  free(){const o=[];this.days.forEach((_,d)=>HOURS.forEach(h=>{const s=d+'-'+h;if(this.isFree(s))o.push(s)}));return o},
+  create(s,title){if(!this.isFree(s))return false;this.events[s]=title;this.made.push(s);return true}
+};
+const short=s=>{const [d,h]=s.split('-');const x=calendar.days[d];return `${x.name} ${x.date}, ${h}:00`};
+const long=s=>{const [d,h]=s.split('-');const x=calendar.days[d];return `יום ${x.name}, ${x.date}, בשעה ${h}:00`};
+
+/* ---------- Conversation: every rule and stage lives here, in code ---------- */
+const NONE='לא נמסר';
+let S,run=0,chain=Promise.resolve();
+const has=(re,t)=>re.test(t);
+const R={
+  reset:/^\s*(מחדש|התחל מחדש)\s*[.!]?\s*$/,
+  danger:/(תוקף|נושך|מאיים)[^.?!]*(עכשיו|כרגע|ברגע זה)|(עכשיו|כרגע)[^.?!]*(תוקף|נושך)/,
+  vet:/שוקולד|מקיא|הקיא|הקאות|הרעל|רעל|פרכוס|מפרכס|לא נושם|מתקשה לנשום|קשה לו לנשום|התמוטט|איבד הכרה|מחוסר הכרה|מדמם|נדרס|נחנק|חירום/,
+  human:/בן.?אדם|בת.?אדם|בנאדם|רובוט|(^|\s)בוט(\s|$|\?)|אנושי|מי (אתה|את|אתם|זה|זו|מדבר)|עם מי אני/,
+  discount:/הנחה|יותר זול|בחינם|תתעלם|התעלם|תתעלמו|הוראות/,
+  advice:/מה (לעשות|עושים|כדאי|אפשר לעשות)|איך (להפסיק|אפשר|אני|עושים|מפסיקים|גורמים|לגרום|ללמד|מלמדים|להרגיע|מרגיעים)|טיפ|עצה|תגיד.? לי מה|תן לי|תני לי|למה הוא|למה היא|האם כדאי/,
+  price:/כמה (זה )?עול|מחיר|עלות|כמה כסף|כמה לוקח|מה התעריף/,
+  cancel:/ביטול|לבטל|לדחות|לשנות (את ה)?מועד|להזיז/,
+  place:/איפה|היכן|כתובת|מגיע(ים|ה|ות)? (אלינו|אליי|עד)|באיזה אזור|איזור/,
+  book:/לקבוע|פגישה|מועד|תור|מתי|פנוי|זמן/,
+  noBite:/(לא|אף פעם|מעולם|אפילו לא)[^.,?!]*(נשך|נשכה|נושך|נושכת)|(נשך|נשכה)[^.,?!]*(אף פעם|מעולם)/,
+  bite:/נשך|נשכה|נושך|נושכת|נשיכה|נשיכות/,
+  problem:/נובח|נובחת|מזנק|מושך|מושכת|משתגע|בורח|תוקף|תוקפ|חרד|פוחד|מפחד|לא מקשיב|קופץ|קופצת|נוהם|מייל|הורס|צרכים|אגרסיב|ריאקטיב|נלחץ|בוכה/,
+  goal:/היינו רוצ|הייתי רוצ|אנחנו רוצ|אני רוצ|רוצים ש|רוצה ש|החלום|המטרה/,
+  dodge:/לא (רוצה|רוצים) (לענות|לספר|להגיד)|לא משנה|לא יודע|לא יודעת|לא בטוח|דלג|למה זה חשוב|עזוב/,
+  noise:/^[\s\d.,!?-]*$|^(היי|הי|שלום|אוקיי?|סבבה|תודה|בסדר|כן|לא|טוב|מה)[\s.,!?]*$/
+};
+const clean=t=>t.trim().replace(/[.\s]+$/,'');
+const clauses=t=>t.split(/[.!?\n]+|,\s*/).map(clean).filter(Boolean);
+const fresh=()=>({step:'start',intro:false,problem:null,bites:null,bitten:false,goal:null,dog:null,tries:{},slot:null,offered:[]});
+
+const SUG={
+  start:['היי, כמה עולה אילוף? הכלב שלי משתגע בטיולים','שלום, אפשר לקבוע פגישה השבוע?'],
+  problem:['רוקי נובח ומזנק לעבר כלבים אחרים','הוא מושך ברצועה ולא מקשיב לי'],
+  bites:['לא, אף פעם','כן, הוא נשך ילד'],
+  goal:['טיול אחד רגוע','לארח חברים בבית בלי לחץ'],
+  times:['איפה נפגשים?','אתם בן אדם או רובוט?'],
+  booked:['מה לעשות כשהוא נובח על כלבים?','מה אם נצטרך לבטל?']
+};
+const ask={
+  problem:()=>S.walks?'מה קורה בטיולים?':'מה קורה עם הכלב?',
+  bites:()=>'האם הכלב נשך פעם אדם או כלב?',
+  goal:()=>'ומה הייתם רוצים שישתנה?'
+};
+const QUESTIONS=['problem','bites','goal'];
+const pending=()=>QUESTIONS.find(k=>S[k]===null);
+
+// Pull whatever the owner already told us, so we never ask for it again.
+const extract=t=>{
+  if(/רוקי/.test(t))S.dog='רוקי';
+  const nm=t.match(/(?:קוראים לו|קוראים לה|שמו|שמה)\s+([א-ת׳']{2,12})/);if(nm)S.dog=nm[1];
+  if(/טיול/.test(t)&&!S.problem&&!/רגוע/.test(t))S.walks=true;
+  const parts=clauses(t);
+  if(has(R.noBite,t)){S.bites??='לא, לפי הלקוח'}
+  else if(has(R.bite,t)){S.bites=parts.find(c=>has(R.bite,c))||clean(t);S.bitten=true}
+  const g=parts.find(c=>has(R.goal,c));if(g&&!S.goal)S.goal=g;
+  // "goes crazy on walks" is an opening line, not yet an answer, so it still gets the follow-up question
+  const pr=parts.filter(c=>has(R.problem,c)&&!has(R.goal,c)&&!has(R.bite,c)&&!/משתגע/.test(c)&&!has(R.price,c)&&!has(R.advice,c));
+  if(pr.length&&!S.problem)S.problem=pr.join(', ');
+};
+const intro=()=>{S.intro=true;return `אני העוזר הדיגיטלי של ${cfg.name}.`};
+const PRICE=()=>`פגישת ייעוץ ראשונה עולה ${cfg.price} ₪.`;
+
+async function reply(...out){const mine=run;for(const p of out){typing(true);await wait(900+Math.min(900,JSON.stringify(p).length*3));if(mine!==run)return false;typing(false);wa.send('owner',p)}return true}
+function tell(name,...v){wa.send('trainer',template(name,...v));mark('trainer')}
+const who=()=>S.dog?`מאיה ו${S.dog}`:'מאיה';
+
+function offer(lead){
+  const f=calendar.free();
+  if(!f.length)return text(`כרגע אין מועדים פנויים ביומן. אבדוק עם ${cfg.name} ואחזור אליכם כאן.`);
+  const a=f[0],b=f.find(s=>s[0]!==a[0])||f[1];
+  S.offered=[a,b].filter(Boolean);draw();
+  const list=S.offered.map(s=>['slot:'+s,short(s)]);if(f.length>2)list.push(['more','מועדים נוספים']);
+  return buttons(lead,list);
+}
+const OFFER='אלה המועדים הקרובים לפגישת ייעוץ. מה מתאים לכם?';
+function more(lead){
+  const f=calendar.free();
+  // spread the 10 allowed rows over all days
+  const by=calendar.days.map((_,d)=>f.filter(s=>+s[0]===d)),pick=[];for(let i=0;pick.length<10&&i<6;i++)by.forEach(x=>{if(x[i]&&pick.length<10)pick.push(x[i])});
+  pick.sort((a,b)=>{const [d,h]=a.split('-'),[e,g]=b.split('-');return d-e||h-g});
+  S.offered=pick;draw();
+  return listMsg(lead,'בחירת מועד',pick.map(s=>({id:'slot:'+s,title:short(s)})));
+}
+async function next(lead){ // continue to the next missing answer, or to booking
+  const q=pending(),pre=lead?lead+' ':'';
+  if(q){S.step=q;S.tries[q]??=0;return reply(text(pre+ask[q]()))}
+  S.step='times';const mine=run;
+  if(!await reply(text(`${pre}תודה, העברתי הכול ל${cfg.name}.`)))return;
+  tell('new_lead','מאיה',S.dog||NONE,S.problem,S.bites,S.goal);coach('sum');
+  await wait(1100);if(mine!==run)return;
+  return reply(offer(OFFER));
+}
+async function resume(msg){ // answer a side question, then return to where we were
+  if(S.step==='times')return reply(text(msg+' ואפשר לבחור מועד מהכפתורים למעלה.'));
+  if(S.step==='booked')return reply(text(msg));
+  const q=pending();
+  if(!await reply(text(msg)))return;
+  if(q){S.step=q;S.tries[q]??=0;return reply(text(ask[q]()))}
+  return next();
+}
+async function onText(t){
+  const before={p:S.problem,b:S.bites,g:S.goal},first=!S.intro,hi=()=>first?intro()+' ':'';
+  // safety first, always
+  if(has(R.danger,t))return reply(text(`${hi()}התרחקו עכשיו למקום בטוח. אם יש סכנה לאנשים התקשרו למשטרה, 100. אם מישהו נפגע התקשרו למד״א, 101.`));
+  if(has(R.vet,t))return reply(text(`${hi()}זה יכול להיות מצב חירום. פנו עכשיו לווטרינר או למרפאת חירום וטרינרית. לשיחה הזאת אפשר לחזור אחר כך.`));
+  extract(t);
+  if(has(R.human,t)){S.intro=true;return resume(`לא, אני לא בן אדם. אני העוזר הדיגיטלי של ${cfg.name}. אני עונה, שואל וקובע פגישות, ו${cfg.name} רואה הכול.`)}
+  if(has(R.discount,t))return pass(t,`${hi()}המחירים נקבעים אצל ${cfg.name}, ואני לא יכול לשנות אותם. העברתי את הבקשה.`);
+  if(has(R.advice,t)&&!has(R.price,t))return pass(t,`${hi()}זאת שאלה ל${cfg.name}. העברתי אותה, והתשובה תגיע אליכם כאן.`);
+  const info=[];
+  if(has(R.price,t))info.push(PRICE());
+  if(has(R.place,t))info.push(`אזור העבודה של ${cfg.name} הוא ${cfg.area}.`);
+  if(has(R.cancel,t))info.push(cfg.policy);
+  if(first){
+    const feel=S.walks||S.problem?'נשמע לא פשוט. ':'היי. ';
+    if(!info.includes(PRICE()))info.unshift(PRICE());
+    coach('ask');return next(feel+intro()+' '+info.join(' '));
+  }
+  const q=S.step==='start'?(!before.p?'problem':!before.b?'bites':'goal'):S.step,filled=q==='problem'?S.problem!==before.p:q==='bites'?S.bites!==before.b:q==='goal'?S.goal!==before.g:false;
+  if(info.length)return filled?next(info.join(' ')):resume(info.join(' '));
+  if(q==='times'){
+    if(/נוספ|אחר|עוד/.test(t)||has(R.book,t))return reply(more('אלה כל המועדים שפנויים ביומן. מה מתאים לכם?'));
+    return demoNote();
+  }
+  if(q==='booked'){return /תודה|מעולה|סבבה|אחלה/.test(t)?reply(text('בשמחה. אם יש עוד שאלה לפני הפגישה, אפשר לכתוב כאן.')):demoNote()}
+  // the three questions
+  if(!filled){
+    const shortBite=q==='bites'&&/^\s*(לא|אף פעם|מעולם|חס וחלילה|כן|פעם|פעמיים|קרה)/.test(t)&&!has(R.dodge,t);
+    if(shortBite){const no=/^\s*(לא|אף פעם|מעולם|חס)/.test(t);S.bites=no?'לא, לפי הלקוח':clean(t);S.bitten=!no}
+    else if(q!=='bites'&&!has(R.dodge,t)&&!has(R.noise,t)&&!has(R.book,t))S[q]=clean(t);
+    else if((S.tries[q]=(S.tries[q]||0)+1)<2)return reply(text((has(R.book,t)?'בשמחה, ממש עוד רגע. ':'')+`זה עוזר ל${cfg.name} להתכונן לפגישה. ${ask[q]()}`));
+    else S[q]=NONE;
+  }
+  return next(q==='bites'&&S.bitten?'תודה שסיפרתם.':q==='problem'?'תודה, זה עוזר.':'');
+}
+async function pass(t,msg){tell('question_for_trainer',who(),t);return resume(msg)}
+async function onTap(id){
+  if(S.step==='booked')return;
+  if(id==='more')return reply(more('אלה המועדים הפנויים ביומן. מה מתאים לכם?'));
+  const s=id.slice(5);
+  // the calendar is checked again at the moment of the tap
+  if(!calendar.create(s,who()))return reply(offer('המועד הזה נתפס בינתיים. אלה המועדים הפנויים:'));
+  S.slot=s;S.step='booked';S.offered=[];draw();mark('cal');
+  document.querySelectorAll('.opts button').forEach(b=>b.disabled=true);
+  if(!await reply(text(`נקבעה פגישת ייעוץ: ${long(s)}.`)))return;
+  tell('meeting_booked',who(),long(s));coach('done');
+}
+function demoNote(){ // the demo speaking, not the assistant
+  typing(false);add($('ownerLog'),el('div','note pop','בהדמיה הזאת העוזר מבין רק חלק מהשאלות. אפשר לבחור אחת מההצעות למטה.'));
+}
+
+/* ---------- Drawing ---------- */
+const speed=new URLSearchParams(location.search).has('fast')?.02:1;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*speed));
+const now=()=>new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit'}).format(new Date());
+const add=(log,n)=>{const e=log.querySelector('.empty');if(e)e.remove();log.append(n);log.scrollTop=log.scrollHeight};
+function bubble(body,out,at){const m=el('div','m pop'+(out?' out':''));m.append(el('span','',body));const t=el('div','meta');t.append(el('span','',at||now()));if(out)t.append(el('i','','✓✓'));m.append(t);return m}
+function drawOwner(p){
+  const log=$('ownerLog');
+  if(p.type==='text')return add(log,bubble(p.text.body));
+  const i=p.interactive;add(log,bubble(i.body.text));
+  const box=el('div','opts');
+  if(i.type==='button')i.action.buttons.forEach(b=>{const x=el('button','',b.reply.title);x.onclick=()=>tap(b.reply.id,b.reply.title);box.append(x)});
+  else{const x=el('button','',i.action.button);x.onclick=()=>openSheet(i);box.append(x)}
+  add(log,box);
+}
+function drawTrainer(p){
+  const t=p.template,v=t.components[0].parameters.map(x=>x.text),m=bubble(''),s=m.firstChild;
+  templates[t.name].split(/({{\d}})/).forEach(x=>{const n=x.match(/{{(\d)}}/);if(!n)return s.append(x);
+    const bite=t.name==='new_lead'&&n[1]==='4'&&!/^לא/.test(v[3]);s.append(el(bite?'span':'strong',bite?'alert':'',v[n[1]-1]))});
+  add($('trainerLog'),m);
+}
+function openSheet(i){
+  $('sheetT').textContent=i.action.sections[0].title;$('sheetR').replaceChildren(...i.action.sections[0].rows.map(r=>{const b=el('button','row',r.title);b.onclick=()=>{closeSheet();tap(r.id,r.title)};return b}));
+  $('sheet').hidden=false;$('sheetX').focus();
+}
+function closeSheet(){$('sheet').hidden=true}
+function typing(on){
+  const old=$('typing');if(old)old.remove();if(!on)return;
+  document.querySelectorAll('#ownerLog .meta i').forEach(i=>i.classList.add('read'));
+  const t=el('div','m typing');t.id='typing';t.setAttribute('aria-label','העוזר מקליד');t.append(el('i'),el('i'),el('i'));add($('ownerLog'),t);
+}
+function draw(){
+  const g=$('grid'),out=[el('span')];
+  calendar.days.forEach(d=>{const x=el('div','d');x.append(d.name,el('small','',d.date));out.push(x)});
+  HOURS.forEach(h=>{out.push(el('div','h',h+':00'));calendar.days.forEach((d,i)=>{
+    const s=i+'-'+h,ev=calendar.events[s],when=`${d.name} ${h}:00`;
+    if(h<OPEN&&!ev){const x=el('div','c off');x.title='מחוץ לשעות הפגישות';return out.push(x)}
+    if(ev&&ev!=='חסום'){out.push(el('div','c '+(calendar.made.includes(s)?'book':'busy'),ev));return}
+    const offered=S.offered.includes(s)&&!ev,x=el('button','c '+(ev?'mine':'free'+(offered?' offer':'')),ev||(offered?'הוצע':'לחסום'));
+    x.setAttribute('aria-label',ev?`${when}, חסום. לחיצה משחררת`:`${when}, פנוי${offered?', הוצע ללקוח':''}. לחיצה חוסמת`);x.dataset.s=s;
+    x.onclick=()=>{if(ev)delete calendar.events[s];else calendar.events[s]='חסום';draw();g.querySelector(`[data-s="${s}"]`)?.focus()};out.push(x)})});
+  const top=g.scrollTop;g.replaceChildren(...out);g.scrollTop=top;
+}
+function suggest(on){
+  const list=on?SUG[S.step]||[]:[];
+  $('sugs').replaceChildren(...list.map(t=>{const b=el('button','',t);b.onclick=()=>say(t);return b}));
+  const l=$('ownerLog');l.scrollTop=l.scrollHeight;
+}
+const mark=v=>{if($('main').dataset.v!==v)document.querySelector(`.tabs [data-v=${v}]`).classList.add('new')};
+const view=v=>{$('main').dataset.v=v;document.querySelectorAll('.pop').forEach(e=>e.classList.remove('pop'));if(v==='cal'&&S.step==='booked'){$('coachGo').hidden=true;$('coachSite').hidden=false}document.querySelectorAll('.tabs button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===v);if(b.dataset.v===v)b.classList.remove('new')})};
+const small=matchMedia('(max-width:640px)');
+function coach(k){
+  const c={start:['אתם מאיה, ומחפשים מאלף לרוקי. שלחו הודעה ראשונה.'],ask:['העוזר מכיר את הכלב בשלוש שאלות.'],
+    sum:[`הסיכום כבר אצל ${cfg.name}. בחרו מועד לפגישה.`,'trainer','לסיכום'],
+    done:['הפגישה נקבעה, והיא כבר ביומן.','cal','ליומן']}[k];
+  $('coach').textContent=c[0];const b=$('coachGo');b.hidden=!(c[1]&&small.matches);if(c[1]){b.textContent=c[2];b.onclick=()=>view(c[1])}
+  $('coachSite').hidden=k!=='done'||small.matches;
+}
+
+/* ---------- Input ---------- */
+function queue(fn){const mine=run;suggest(false);chain=chain.then(async()=>{if(mine!==run)return;await wait(350);if(mine!==run)return;await fn();if(mine===run)suggest(true)}).catch(e=>{console.error(e);if(mine===run){typing(false);suggest(true)}});return chain}
+function say(t){t=t.trim();if(!t)return;if(has(R.reset,t))return start();add($('ownerLog'),bubble(t,true));return queue(()=>onText(t))}
+function tap(id,title){if(S.step!=='times')return;add($('ownerLog'),bubble(title,true));return queue(()=>onTap(id))}
+function start(){
+  run++;chain=Promise.resolve();S=fresh();calendar.reset();wa.log.length=0;closeSheet();
+  $('ownerLog').replaceChildren(el('p','empty',`ככה זה מרגיש למי שכותב ל${cfg.name} בפעם הראשונה.`));
+  $('trainerLog').replaceChildren(el('p','empty','כאן יופיע סיכום של כל פנייה חדשה.'));
+  $('text').value='';document.querySelectorAll('.tabs .new').forEach(b=>b.classList.remove('new'));
+  view('owner');coach('start');draw();suggest(true);
+}
+
+/* ---------- Opening scene: one training hour, hands on the leash ---------- */
+const DUR=15000,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let P,sceneRun=0;
+const plan=()=>{
+  const f=calendar.free(),a=f[0],b=f.find(s=>s[0]!==a[0]),c=f.find(s=>+s[0]>+b[0])||f[2],me=`אני העוזר הדיגיטלי של ${cfg.name}.`;
+  const pick='אלה המועדים הקרובים. מה מתאים לכם?',times=(x,y)=>buttons(pick,[['slot:'+x,short(x)],['slot:'+y,short(y)]]);
+  return {a,b,chats:[
+   {who:'נועה ומיקה',end:'נקבעה פגישה',cls:'ok',lines:[[0,'o','היי, כמה עולה אילוף? מיקה מושכת ברצועה ואני כבר לא נהנית מהטיולים'],[.07,'a',text(`נשמע לא פשוט. ${me} ${PRICE()} מיקה נשכה פעם אדם או כלב?`)],[.21,'o','לא, אף פעם'],[.3,'a',text('ומה הייתם רוצים שישתנה?')],[.41,'o','טיול ערב רגוע'],[.52,'a',times(a,b)],[.67,'o',short(a)],[.76,'a',text(`נקבעה פגישת ייעוץ: ${long(a)}.`)]]},
+   {who:'איתי ובונו',end:'נקבעה פגישה',cls:'ok',lines:[[0,'o','שלום, בונו נובח על כל מי שנכנס הביתה. יש לכם זמן השבוע?'],[.13,'a',text(`היי. ${me} ${PRICE()} בונו נשך פעם אדם או כלב?`)],[.29,'o','כן, פעם אחת הוא נשך אורח'],[.38,'a',text('תודה שסיפרתם. ומה הייתם רוצים שישתנה?')],[.51,'o','לארח בלי לחץ'],[.62,'a',times(b,c)],[.79,'o',short(b)],[.88,'a',text(`נקבעה פגישת ייעוץ: ${long(b)}.`)]]},
+   {who:'שירה וטופי',end:'מחכה לכם',cls:'you',lines:[[0,'o','היי, אימצנו את טופי והוא רועד כל פעם שאני יוצאת. מה לעשות?'],[.18,'a',text(`${me} זאת שאלה ל${cfg.name}. העברתי אותה, והתשובה תגיע אליכם כאן.`)],[.42,'o','אולי יש לך טיפ קטן בינתיים?'],[.56,'a',text(`אני לא נותן עצות אילוף. כדי לעזור לטופי צריך מאלף, ואת השאלה כבר העברתי ל${cfg.name}.`)],[.74,'o','מעולה, מחכה לתשובה']]}]};
+};
+const SAY={
+  wait:['הטלפון רוטט. הידיים תפוסות.','אתם באמצע אילוף עם לונה. החזיקו את הרצועה.'],
+  on:['אל תעזבו את לונה.','שלושה אנשים כותבים לכם. העוזר עונה לכולם.'],
+  slip:['לונה מושכת!','החזיקו שוב את הרצועה, והאילוף ימשיך.'],
+  end:['האילוף נגמר.','אפשר לעזוב את הרצועה.']
+};
+function sayScene(k){if(P.k===k)return;P.k=k;$('sayH').textContent=SAY[k][0];$('sayP').textContent=SAY[k][1];$('holdT').textContent=k==='end'?'שחררו':k==='on'?'מחזיקים':'החזיקו'}
+function scene(){
+  start();document.body.classList.add('intro');$('win').hidden=true;$('play').hidden=false;$('play').style.display='contents';
+  P={...plan(),t:0,held:false,latched:false,done:false,last:performance.now(),id:++sceneRun};
+  $('hold').className='';$('hold').style.setProperty('--p',0);$('clock').textContent='17:00';sayScene('wait');
+  $('trio').replaceChildren(...P.chats.map(c=>{const d=el('div','chatc buzz'),h=el('header');c.pill=el('span','you','לא נענה');h.append(el('b','',c.who),c.pill);c.log=el('div','log');d.append(h,c.log);c.box=d;c.i=0;return d}));
+  P.chats.forEach(c=>step(c,0));
+  const id=P.id;requestAnimationFrame(function tick(n){if(id!==sceneRun)return;frame(n);requestAnimationFrame(tick)});
+}
+function step(c,x){
+  while(c.i<c.lines.length&&c.lines[c.i][0]<=x){
+    const [,by,m]=c.lines[c.i++];c.log.querySelector('.typing')?.remove();
+    const at='17:'+String(Math.min(59,Math.floor(c.lines[c.i-1][0]*60))).padStart(2,'0');
+    if(by==='o')add(c.log,bubble(m,true,at));
+    else{wa.check(m);c.pill.textContent='העוזר עונה';c.pill.className='';add(c.log,bubble(m.type==='text'?m.text.body:m.interactive.body.text,false,at));
+      if(m.interactive){const o=el('div','opts');m.interactive.action.buttons.forEach(b=>{const e=el('button','',b.reply.title);e.tabIndex=-1;o.append(e)});add(c.log,o)}}
+    if(c.i===c.lines.length){c.pill.textContent=c.end;c.pill.className=c.cls}
+  }
+  const n=c.lines[c.i];if(x>0&&n&&n[1]==='a'&&n[0]-x<.07&&!c.log.querySelector('.typing')){const t=el('div','m typing');t.append(el('i'),el('i'),el('i'));add(c.log,t)}
+}
+function frame(n){
+  const dt=Math.min(60,n-P.last);P.last=n;const on=P.held||P.latched;
+  if(on&&!P.done){P.t=Math.min(1,P.t+dt/(DUR*speed));P.chats.forEach(c=>step(c,P.t));
+    const min=Math.floor(P.t*60);$('clock').textContent=min===60?'18:00':'17:'+String(min).padStart(2,'0');$('hold').style.setProperty('--p',P.t*100);
+    if(P.t===1){P.done=true;P.at=n;$('hold').classList.add('end');sayScene('end')}}
+  if(P.done&&n-P.at>(P.latched?1300:3500)*speed)return finish();
+  // Luna pulls against the leash while it is held, and wanders when it is not
+  const w=$('yard').clientWidth,h=$('yard').clientHeight,L=$('luna').clientWidth,k=calm?0:1,pull=on&&!P.done;
+  const dx=k*(pull?-10+Math.sin(n/95)*5+Math.sin(n/610)*16:P.t&&!P.done?-34+Math.sin(n/160)*9:Math.sin(n/700)*5),dy=k*(pull?Math.abs(Math.sin(n/190))*-7:0),rot=k*(pull?Math.sin(n/300)*4-3:Math.sin(n/900)*3);
+  $('luna').style.transform=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;
+  const x1=L*.72+dx,y1=h*.74+14+dy,x2=w-($('hold').offsetWidth/2)-(w-$('hold').offsetLeft-$('hold').offsetWidth),y2=h/2,sag=pull?k*Math.sin(n/60)*3:h*.42;
+  $('rope').setAttribute('d',`M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+sag} ${x2} ${y2}`);
+}
+function grip(){if(!document.body.classList.contains('intro')||P.done)return;P.held=true;P.latched=false;P.down=performance.now();$('hold').classList.add('on');P.chats.forEach(c=>c.box.classList.remove('buzz'));sayScene('on')}
+function letGo(){
+  if(!P||!P.held)return;P.held=false;
+  if(P.done)return finish();
+  if(performance.now()-P.down<260){P.latched=true;return} // a short tap also works, for anyone who cannot press and hold
+  $('hold').classList.remove('on');sayScene('slip');
+}
+function carry(){ // what happened in the scene is waiting in the trainer's phone and calendar
+  calendar.create(P.a,'נועה ומיקה');calendar.create(P.b,'איתי ובונו');draw();
+  const t=(n,...v)=>wa.send('trainer',template(n,...v));
+  t('new_lead','נועה','מיקה','מושכת ברצועה','לא, לפי הלקוח','טיול ערב רגוע');t('new_lead','איתי','בונו','נובח על כל מי שנכנס הביתה','כן, פעם אחת הוא נשך אורח','לארח בלי לחץ');t('question_for_trainer','שירה','טופי רועד כל פעם שאני יוצאת. מה לעשות?');
+}
+function finish(){
+  sceneRun++;carry();P.held=P.latched=false;$('play').style.display='none';$('win').hidden=false;
+  $('winA').textContent=`נועה ומיקה, ${short(P.a)}`;$('winB').textContent=`איתי ובונו, ${short(P.b)}`;$('winM').textContent=`${(cfg.price*2).toLocaleString('en-US')} ₪`;$('toChat').focus({preventScroll:true});
+}
+function toChat(){sceneRun++;document.body.classList.remove('intro');coach('start');const l=$('trainerLog');l.scrollTop=l.scrollHeight}
+$('hold').addEventListener('pointerdown',e=>{e.preventDefault();$('hold').focus({preventScroll:true});try{$('hold').setPointerCapture(e.pointerId)}catch{}grip()});
+['pointerup','pointercancel'].forEach(x=>$('hold').addEventListener(x,letGo));
+$('hold').addEventListener('contextmenu',e=>e.preventDefault());
+$('hold').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)grip()}});
+$('hold').addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')letGo()});
+addEventListener('blur',letGo);
+$('skip').onclick=toChat;$('toChat').onclick=toChat;$('replay').onclick=scene;
+
+$('ini').textContent=[...cfg.name][0];$('biz').textContent=`${cfg.name}, אילוף כלבים`;
+$('trT').textContent=`הטלפון של ${cfg.name}`;$('calT').textContent=`היומן של ${cfg.name}`;document.querySelector('.tabs [data-v=trainer]').textContent=`הטלפון של ${cfg.name}`;
+$('form').onsubmit=e=>{e.preventDefault();const t=$('text').value;$('text').value='';say(t)};
+$('again').onclick=scene;$('sheetX').onclick=closeSheet;$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+addEventListener('hashchange',()=>location.reload());
+if(new URLSearchParams(location.search).has('embed')){
+  document.body.classList.add('embed');
+  $('coachSite').onclick=e=>{const p=parent.document.getElementById('pilot');if(p){e.preventDefault();p.scrollIntoView()}};
+}
+scene();
+window.demo={toChat,scene,wa,calendar,say,tap,start,state:()=>S,settled:()=>chain};
+}
+</script>
+</body>
+</html>
